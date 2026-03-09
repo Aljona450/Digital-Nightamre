@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Nightmare - Cyberpunk Image Distortion</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e, #0f3460);
+            color: #00d4ff;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+        }
+        h1 {
+            text-align: center;
+            text-shadow: 0 0 10px #00d4ff;
+            margin-bottom: 20px;
+        }
+        #container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #canvas {
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 20px #00d4ff;
+            max-width: 100%;
+            height: auto;
+        }
+        #controls {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        button, input[type="file"] {
+            background: #16213e;
+            color: #00d4ff;
+            border: 1px solid #00d4ff;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        button:hover, input[type="file"]:hover {
+            background: #00d4ff;
+            color: #16213e;
+            box-shadow: 0 0 10px #00d4ff;
+        }
+        .effect-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .effect-toggle input {
+            margin: 0;
+        }
+        #saveBtn {
+            background: #ff073a;
+            color: white;
+            border: 1px solid #ff073a;
+        }
+        #saveBtn:hover {
+            background: white;
+            color: #ff073a;
+            box-shadow: 0 0 10px #ff073a;
+        }
+    </style>
+</head>
+<body>
+    <h1>Digital Nightmare</h1>
+    <div id="container">
+        <canvas id="canvas" width="800" height="600"></canvas>
+        <div id="controls">
+            <input type="file" id="fileInput" accept="image/*">
+            <button id="cameraBtn">Start Camera</button>
+            <div class="effect-toggle">
+                <input type="checkbox" id="rgbSplit">
+                <label for="rgbSplit">RGB Split</label>
+            </div>
+            <div class="effect-toggle">
+                <input type="checkbox" id="datamosh">
+                <label for="datamosh">Datamoshing</label>
+            </div>
+            <div class="effect-toggle">
+                <input type="checkbox" id="pixelSort">
+                <label for="pixelSort">Pixel Sorting</label>
+            </div>
+            <div class="effect-toggle">
+                <input type="checkbox" id="audioReactive">
+                <label for="audioReactive">Audio Reactive</label>
+            </div>
+            <div class="effect-toggle">
+                <input type="checkbox" id="scanlines">
+                <label for="scanlines">Scanlines</label>
+            </div>
+            <div class="effect-toggle">
+                <input type="checkbox" id="vhsNoise">
+                <label for="vhsNoise">VHS Noise</label>
+            </div>
+            <div class="effect-toggle">
+                <input type="checkbox" id="mirror">
+                <label for="mirror">Mirror Dimension</label>
+            </div>
+            <div class="effect-toggle">
+                <input type="checkbox" id="freeze">
+                <label for="freeze">Frame Freeze</label>
+            </div>
+            <div class="effect-toggle">
+                <input type="checkbox" id="ascii">
+                <label for="ascii">ASCII Mode</label>
+            </div>
+            <button id="saveBtn">Chaos Save</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
